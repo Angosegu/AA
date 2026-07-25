@@ -1,0 +1,47 @@
+# ==============================================================================
+# CONFIGURAÇÃO DE HOSPEDAGEM CPANEL / APACHE (VBSP Sistema de Inventário & Gestão)
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ------------------------------------------------------------------------------
+  # 1. PERMITIR REQUISIÇÕES CORS (Cross-Origin Resource Sharing)
+  # ------------------------------------------------------------------------------
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+  Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+
+  # Resposta imediata para requisições PREFLIGHT OPTIONS do navegador
+  RewriteCond %{REQUEST_METHOD} OPTIONS
+  RewriteRule ^(.*)$ - [R=204,L]
+
+  # ------------------------------------------------------------------------------
+  # 2. REDIRECIONAMENTO DE ROTAS DA APLICAÇÃO SPA (Single Page Application - React)
+  # ------------------------------------------------------------------------------
+  # Se a requisição não for para um ficheiro real (.js, .css, .png, etc) nem pasta real,
+  # redireciona internamente para o index.html sem alterar o URL no navegador.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 3. SEGURANÇA E DESEMPENHO
+# ------------------------------------------------------------------------------
+# Desativar listagem de diretórios por segurança
+Options -Indexes
+
+# Ativar compressão Gzip/Deflate para otimizar velocidade de carregamento
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Mapeamento correto de tipos MIME
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType application/json .json
+  AddType image/svg+xml .svg
+</IfModule>

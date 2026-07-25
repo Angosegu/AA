@@ -1,0 +1,146 @@
+{
+  "items": [
+    {
+      "warehouse": "sss",
+      "barcode": "",
+      "currentStock": 100,
+      "location": "Prateleira A1",
+      "price": 1500,
+      "category": "Deteção de Incêndio",
+      "unit": "UN",
+      "maxStock": 500,
+      "lot": "L260001",
+      "sku": "SKU-884766",
+      "id": "item-1",
+      "expiryDate": "2027-12-31",
+      "minStock": 15,
+      "name": "PAO",
+      "status": "normal"
+    },
+    {
+      "status": "normal",
+      "expiryDate": "2027-12-31",
+      "name": "OVO",
+      "minStock": 15,
+      "lot": "L260001",
+      "sku": "SKU-106071",
+      "id": "item-2",
+      "maxStock": 500,
+      "price": 1500,
+      "category": "Cablagem e Conectores",
+      "unit": "UN",
+      "warehouse": "sss",
+      "barcode": "",
+      "currentStock": 100,
+      "location": "Prateleira A1"
+    }
+  ],
+  "movements": [
+    {
+      "itemName": "PAO",
+      "itemId": "item-1",
+      "notes": "Stock registado no arranque do artigo",
+      "toWarehouse": "sss",
+      "reference": "STOCK-INICIAL",
+      "date": "2026-07-20 19:49",
+      "quantity": 100,
+      "sku": "SKU-884766",
+      "id": "MOV-2983",
+      "lot": "L260001",
+      "type": "entrada",
+      "user": "Sistema AMADJE"
+    },
+    {
+      "itemId": "item-2",
+      "toWarehouse": "sss",
+      "notes": "Stock registado no arranque do artigo",
+      "itemName": "OVO",
+      "sku": "SKU-106071",
+      "id": "MOV-3421",
+      "lot": "L260001",
+      "user": "Sistema AMADJE",
+      "type": "entrada",
+      "reference": "STOCK-INICIAL",
+      "date": "2026-07-22 17:44",
+      "quantity": 100
+    }
+  ],
+  "invoices": [],
+  "warehouses": [
+    {
+      "contact": "",
+      "location": "Luanda",
+      "id": "BRES",
+      "manager": "",
+      "name": "luanda"
+    },
+    {
+      "manager": "",
+      "name": "ddf",
+      "location": "Luanda",
+      "id": "EEEE",
+      "contact": ""
+    },
+    {
+      "manager": "",
+      "name": "sss",
+      "contact": "",
+      "id": "LUANDA",
+      "location": "Luanda"
+    },
+    {
+      "contact": "",
+      "id": "MINHAAA",
+      "location": "Luanda",
+      "manager": "",
+      "name": "a"
+    },
+    {
+      "manager": "bres",
+      "name": "u",
+      "location": "Luanda",
+      "id": "UU",
+      "contact": ""
+    }
+  ],
+  "users": [
+    {
+      "email": "admin@amadje.ao",
+      "avatar": "AG",
+      "name": "Administrador Geral (AMADJE)",
+      "role": "admin",
+      "username": "amadje"
+    }
+  ],
+  "userPasswords": {
+    "amadje": "amadje"
+  },
+  "settings": {
+    "systemName": "AMADJE - COMERCIO GERAL",
+    "logoText": "A",
+    "logoImage": "",
+    "systemColor": "blue",
+    "language": "PT",
+    "skuMode": "automatico",
+    "defaultMinStock": 15,
+    "autoBackup": true,
+    "categories": [
+      "Farmacêuticos",
+      "Sistemas de Segurança",
+      "Cablagem e Conectores",
+      "Redes e Telecomunicações",
+      "Deteção de Incêndio"
+    ],
+    "units": [
+      "UN",
+      "KG",
+      "LITRO",
+      "BOBINA",
+      "CAIXA"
+    ],
+    "darkMode": false,
+    "companyName": "AMADJE",
+    "nif": "AO500982312",
+    "taxRegime": "simplificado"
+  }
+}

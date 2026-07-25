@@ -1,0 +1,11 @@
+{
+  "dbType": "firebase",
+   "fbApiKey": "AIzaSyDc7GGzYBwFgOoeq5VjKbBTw67ePwQxxZ8",
+  "fbAuthDomain": "gen-lang-client-0465656486.firebaseapp.com",
+  "fbProjectId": "gen-lang-client-0465656486",
+  "fbStorageBucket": "gen-lang-client-0465656486.firebasestorage.app",
+  "fbMessagingSenderId": "693241619955",
+  "fbAppId": "1:693241619955:web:1ee915ae7319a4aa935e86",
+  "fbDatabaseId": "amadje-001",
+  "fbDatabaseURL": "https://gen-lang-client-0465656486-default-rtdb.firebaseio.com"
+}

@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Item": {
+      "title": "Item",
+      "description": "Artigo do inventário",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "warehouse": { "type": "string" },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "minQuantity": { "type": "number" },
+        "lot": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "entryDate": { "type": "string" },
+        "exitDate": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "quantity", "price"]
+    },
+    "Movement": {
+      "title": "Movement",
+      "description": "Movimento de stock",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string" },
+        "itemName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "fromWarehouse": { "type": "string" },
+        "toWarehouse": { "type": "string" },
+        "reference": { "type": "string" },
+        "operator": { "type": "string" },
+        "entryDate": { "type": "string" },
+        "exitDate": { "type": "string" },
+        "store": { "type": "string" },
+        "voided": { "type": "boolean" }
+      },
+      "required": ["id", "date", "type", "itemName", "quantity"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Fatura ou venda",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientNif": { "type": "string" },
+        "date": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "operator": { "type": "string" },
+        "taxRegime": { "type": "string" }
+      },
+      "required": ["id", "invoiceNumber", "total"]
+    },
+    "Warehouse": {
+      "title": "Warehouse",
+      "description": "Armazém ou loja",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "capacity": { "type": "number" },
+        "manager": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Utilizador do sistema",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "status": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Configurações gerais do ERP",
+      "type": "object",
+      "properties": {
+        "systemName": { "type": "string" },
+        "logoText": { "type": "string" },
+        "systemColor": { "type": "string" },
+        "language": { "type": "string" },
+        "skuMode": { "type": "string" },
+        "defaultMinStock": { "type": "number" },
+        "autoBackup": { "type": "boolean" },
+        "categories": { "type": "array" },
+        "units": { "type": "array" },
+        "companyName": { "type": "string" },
+        "nif": { "type": "string" },
+        "taxRegime": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/Item" },
+      "description": "Coleção de artigos no inventário"
+    },
+    "/movements/{movementId}": {
+      "schema": { "$ref": "#/entities/Movement" },
+      "description": "Coleção de movimentos de stock"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Coleção de faturas e vendas"
+    },
+    "/warehouses/{warehouseId}": {
+      "schema": { "$ref": "#/entities/Warehouse" },
+      "description": "Coleção de armazéns"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Coleção de utilizadores"
+    },
+    "/settings/system": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Configurações do sistema"
+    }
+  }
+}
